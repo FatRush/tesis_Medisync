@@ -1,40 +1,26 @@
 # Guion del Video Demo — MediSync
 
-- **Proyecto:** MediSync (Plataforma Web Progresiva y Móvil Multi-Clínica para la Gestión de Citas Médicas)
-- **Ubicación en la defensa:** Capítulo VI — Aplicabilidad del Proyecto
-- **Duración estimada:** 4 minutos (video pregrabado sin audio, narrado en vivo)
-- **Datos utilizados:** Datos ficticios de prueba (clínica, médicos y pacientes simulados)
+- **Proyecto:** MediSync — Plataforma Web Progresiva y Móvil Multi-Clínica para Gestión de Citas Médicas
+- **Duración total:** 5 minutos (sin audio, narrado en vivo durante la defensa)
+- **Datos:** Datos ficticios de prueba (clínicas, médicos y pacientes simulados)
 
----
+## Acto 1 · Así lo usa tu cliente
 
-## Acto I: Configuración Operativa y Experiencia del Paciente (0:00 – 2:00)
+| Tiempo | Qué se ve en pantalla | Qué narra el sustentante |
+| :--- | :--- | :--- |
+| 0:00 - 0:30 | Pantalla de inicio de sesión de MediSync y selección de clínica activa con datos de prueba. | Presentación del acceso multi-tenant donde cada clínica gestiona su propia agenda de forma aislada. |
+| 0:30 - 1:05 | Panel administrativo configurando médicos, especialidades y bloques horarios de atención. | El administrador define disponibilidad por consultorio para evitar cruces o duplicidades de horario. |
+| 1:05 - 1:45 | Vista móvil/PWA del paciente eligiendo especialidad, médico, fecha y confirmando su cita. | El paciente reserva su cita en segundos desde cualquier dispositivo sin llamadas telefónicas. |
+| 1:45 - 2:20 | Tablero de recepción actualizándose en tiempo real con la cita creada y disparo de recordatorio automático. | Recepción visualiza estados en vivo y el sistema envía recordatorios automáticos para reducir el ausentismo. |
 
-### Escena 1: Acceso Multi-Clínica y Seguridad por Roles (0:00 – 0:30)
-- **En pantalla:** Inicio de sesión en la aplicación web/móvil de MediSync y selección de clínica activa.
-- **Narración:** Se demuestra el aislamiento multi-tenant donde cada clínica accede únicamente a su propia información bajo control de roles (Administrador, Médico, Recepción y Paciente).
+## Acto 2 · Por dentro
 
-### Escena 2: Configuración de Médicos, Especialidades y Horarios (0:30 – 1:10)
-- **En pantalla:** Panel administrativo creando un bloque de disponibilidad médica y duración estándar de consulta.
-- **Narración:** El administrador define los horarios de atención por consultorio para evitar cruces o duplicidades de agenda.
-
-### Escena 3: Reserva de Cita desde la Vista del Paciente (1:10 – 2:00)
-- **En pantalla:** Selección de especialidad, médico, fecha y hora disponible desde dispositivo móvil/PWA y confirmación instantánea.
-- **Narración:** El paciente reserva su cita en segundos sin llamadas ni espera telefónica, recibiendo su comprobante digital.
-
----
-
-## Acto II: Gestión en Recepción, Recordatorios y Control en Tiempo Real (2:00 – 4:00)
-
-### Escena 4: Tablero de Recepción y Sincronización en Tiempo Real (2:00 – 2:50)
-- **En pantalla:** Vista de agenda del día en recepción mostrando la cita recién creada de forma inmediata en Cloud Firestore.
-- **Narración:** Recepción visualiza el estado de cada consulta (Pendiente, Confirmada, En Sala, Atendida) y puede reprogramar sin conflictos de horario.
-
-### Escena 5: Automatización de Recordatorios y Reducción de Ausentismo (2:50 – 3:30)
-- **En pantalla:** Disparo de notificación/recordatorio automático previo a la consulta y actualización del estado a *Confirmada*.
-- **Narración:** Los recordatorios automatizados atacan directamente la tasa de inasistencia detectada en el estudio de mercado de San Pedro Sula.
-
-### Escena 6: Vista Médica e Indicadores Operativos (3:30 – 4:00)
-- **En pantalla:** Panel del médico con su lista de pacientes del día y resumen de ocupación de agenda.
-- **Narración:** El médico consulta su agenda actualizada en tiempo real, cerrando el flujo operativo completo de MediSync.
+| Tiempo | Tema técnico | Qué se ve en pantalla | Qué narra el sustentante |
+| :--- | :--- | :--- | :--- |
+| 2:20 - 2:55 | Código y entrega continua | Repositorio en GitHub mostrando ramas, historial de commits, el pipeline de GitHub Actions en verde y las pruebas automáticas corriendo (`npm test`). | Cada cambio pasa por integración y entrega continua automatizada ejecutando las pruebas unitarias antes de desplegar. |
+| 2:55 - 3:25 | Seguridad (Roles y Secretos) | Intento de acceso de un rol paciente a rutas de administración siendo bloqueado, y archivo `.env` / secretos fuera del código fuente. | El control de acceso basado en roles (RBAC) bloquea acciones no autorizadas y las credenciales se gestionan fuera del repositorio. |
+| 3:25 - 3:55 | Seguridad (Headers y Ataques) | Herramientas de desarrollador mostrando los headers de seguridad (`Content-Security-Policy`, `X-Frame-Options`, `X-Content-Type-Options: nosniff`) y un intento de inyección XSS/SQL o fuerza bruta bloqueado. | La aplicación protege al cliente mediante cabeceras HTTP estrictas y validación/bloqueo ante entradas maliciosas o intentos repetidos. |
+| 3:55 - 4:30 | Integración y APIs | Documentación de los endpoints de la API de citas/notificaciones y ejecución de una llamada real (`POST / GET`) devolviendo respuesta JSON `200 OK`. | MediSync expone endpoints documentados e integrados para sincronizar citas y disparar notificaciones externas en tiempo real. |
+| 4:30 - 5:00 | Operación, Monitoreo y Respaldos | Diagrama de arquitectura en la nube (Firebase Hosting, Firestore y Cloud Functions), consola de monitoreo de métricas, bitácoras de errores y programación de respaldos automáticos. | La operación corre en infraestructura cloud serverless con respaldos periódicos, monitoreo activo y logs de auditoría ante errores. |
 
 
